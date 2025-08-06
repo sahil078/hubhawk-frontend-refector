@@ -1,103 +1,135 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import Link from "next/link";
+import { Menu, X, BookOpen } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import HeroSection from "@/Components/HeroSection";
+import TrustBySection from "@/Components/TrustBySection";
+import ServicesSection from "@/Components/ServicesSection";
+import WhyUsSection from "@/Components/WhyUsSection";
+import SocialMediaSection from "@/Components/SocialMediaSection";
+import BookTrailersSection from "@/Components/BookTrailersSection";
+import BookCoverSection from "@/Components/BookCoverSection";
+import AutherSection from "@/Components/AutherSection";
+import TestimonialSection from "@/Components/TestimonialSection";
+import CallToAction from "@/Components/CallToAction";
+import Footer from "@/Components/Footer";
+
+export default function HomePage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-white">
+      {/* Header */}
+      <motion.header
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm"
+      >
+        <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-slate-900 rounded-lg flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <span className="text-xl font-bold text-slate-900">
+                HubHawks
+              </span>
+              <p className="text-xs text-gray-500 font-medium">
+                X Audiable
+              </p>
+            </div>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <div className="hidden md:flex items-center space-x-8">
+            {["Home", "About", "Services", "Portfolio", "Contact"].map(
+              (item) => (
+                <Link
+                  key={item}
+                  href="#"
+                  className="text-gray-700 hover:text-slate-900 font-medium transition-colors"
+                >
+                  {item}
+                </Link>
+              )
+            )}
+            <button className="bg-slate-900 text-white px-6 py-2 rounded-lg font-medium hover:bg-slate-800 transition-colors">
+              Get Started
+            </button>
+          </div>
+
+          <button
+            className="md:hidden p-2 rounded-lg hover:bg-gray-100"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </nav>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden bg-white border-t border-gray-100"
+            >
+              <div className="px-6 py-4 space-y-4">
+                {["Home", "About", "Services", "Portfolio", "Contact"].map(
+                  (item) => (
+                    <Link
+                      key={item}
+                      href="#"
+                      className="block py-2 text-gray-700 font-medium"
+                    >
+                      {item}
+                    </Link>
+                  )
+                )}
+                <button className="w-full bg-slate-900 text-white px-6 py-3 rounded-lg font-medium">
+                  Get Started
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.header>
+
+      {/* Hero Section */}
+      <HeroSection />
+
+      {/* Trusted By Section */}
+      <TrustBySection />
+
+      {/* Services Section */}
+      <ServicesSection />
+
+      {/* Why Choose Us Section */}
+      <WhyUsSection />
+
+      {/* Social Media Section */}
+      <SocialMediaSection />
+
+      {/* Book Trailers Section */}
+      <BookTrailersSection />
+
+      {/* Book Covers Section */}
+      <BookCoverSection />
+
+      {/* Authors Section */}
+      <AutherSection />
+
+      {/* Testimonials Section */}
+      <TestimonialSection />
+
+      {/* Call to Action Section */}
+      <CallToAction />
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }
